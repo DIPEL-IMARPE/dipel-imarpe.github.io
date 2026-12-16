@@ -1,0 +1,147 @@
+/* Tema readable de Quarto, como SC14. No sustituir su fuente de texto. */
+:root { --institution-blue: #0f4c8a; --nav-blue: #07345D; }
+body { background: #fff; color: #1a1a1a; }
+#quarto-header .navbar { background-color: var(--nav-blue) !important; border-bottom: 0; }
+#quarto-header .navbar .navbar-brand, #quarto-header .navbar .nav-link { color: #fff !important; }
+#quarto-header .navbar .nav-link:hover { color: #dbeafe !important; }
+#quarto-header #quarto-search { color: #fff; }
+.quarto-title-block { display: none !important; }
+.imarpe-banner { display: flex; align-items: stretch; gap: 1.1rem; margin: 0 0 1.1rem; background: #fff; }
+.imarpe-mark { flex: 0 0 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding-right: 1rem; border-right: 4px solid #1b4576; }
+.imarpe-mark img { display: block; width: 100%; max-width: 135px; height: auto; object-fit: contain; }
+.imarpe-mark .jurel-logo { max-height: 85px; }
+.imarpe-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.imarpe-copy .imarpe-logo { display: block; width: 235px; max-width: 100%; height: auto; object-fit: contain; margin: 0 0 .45rem; }
+.imarpe-rule { width: min(100%, 580px); height: 3px; margin: .15rem 0 .45rem; background: #07345D; }
+.imarpe-group { font-size: clamp(.95rem,1.4vw,1.12rem); line-height: 1.12; font-family: inherit; font-weight: 700; color: #1a1a1a; }
+.paper-title { margin: .25rem 0 1.15rem; font-size: clamp(1.6rem,3.4vw,2.35rem); line-height: 1.15; font-weight: 700; color: #1a1a1a; }
+.paper-subtitle { margin: 0 0 1.5rem; }
+.table thead { background: #07345D; color: white; }
+.table thead th { color: white; }
+@media(max-width:800px) { .imarpe-banner { flex-direction: column; gap: 1rem; } .imarpe-mark { flex-basis: auto; flex-direction: row; padding-right: 0; padding-bottom: 1rem; border-right: 0; border-bottom: 4px solid #1b4576; } .imarpe-mark img { width: 135px; max-width: 100%; } .imarpe-copy .imarpe-logo { width: 235px; } }
+
+/* Distribucion amplia con indice lateral derecho. Conserva la reticula Quarto. */
+@media (min-width: 992px) {
+  body:not(.floating):not(.docked) #quarto-content.page-columns {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    grid-template-columns: [screen-start] clamp(60px, 15vw, 180px)
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end] 24px
+      [body-end-outset] minmax(210px, 250px)
+      [page-end-inset page-end screen-end-inset] clamp(40px, 6vw, 100px)
+      [screen-end];
+  }
+  body:not(.floating):not(.docked) #quarto-content > main.content {
+    grid-column: body-content-start / body-content-end;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  body:not(.floating):not(.docked) #quarto-margin-sidebar {
+    grid-column: body-end-outset / page-end-inset;
+    min-width: 0;
+  }
+}
+#TOC { font-size: .9rem; }
+#TOC a { color: #07345D; }
+#TOC a.active { border-left-color: #07345D; color: #07345D; font-weight: 600; }
+main.content p { line-height: 1.55; }
+
+/* Mantener visible el primer nivel del indice sin desplegar subniveles. */
+#TOC > ul { display: block; }
+#TOC > ul > li { display: list-item; }
+#toc-title { color: #1a1a1a; font-family: inherit; }
+
+/* Tabla de contenido ---------------------------------------------------- */
+
+#TOC {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* Titulo del indice */
+#TOC #toc-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #171717;
+}
+
+/* Estilo general de los enlaces */
+#TOC .nav-link {
+  color: var(--nav-blue);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Secciones principales */
+#TOC > ul > li > a {
+  font-size: 15px;
+}
+
+/* Subsecciones */
+#TOC ul ul li a {
+  font-size: 13px;
+}
+
+/* Seccion activa */
+#TOC .nav-link.active {
+  color: var(--nav-blue);
+  border-left-color: var(--nav-blue);
+  font-weight: 600;
+}
+
+/* Visibilidad del primer nivel */
+#TOC > ul {
+  display: block;
+}
+
+#TOC > ul > li {
+  display: list-item;
+}
+
+/* Diagramas Mermaid ----------------------------------------------------- */
+
+.mermaid {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.5rem auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mermaid svg {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto;
+}
+
+.mermaid .cluster-label {
+  font-weight: 600;
+}
+
+.mermaid p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ajuste de la figura al cuerpo del documento ---------------------------- */
+
+#fig-workflow,
+#fig-workflow figure,
+#fig-workflow .cell-output-display,
+#fig-workflow .quarto-figure {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
